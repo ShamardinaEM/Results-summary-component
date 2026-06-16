@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="./assets/images/favicon-32x32.png"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet"
+        />
+        <title>Frontend Mentor | Results summary component</title>
+
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                font-family: Hanken Grotesk;
+                display: flex;
+                flex-direction: column;
+                background-color: hsl(221, 100%, 96%);
+                justify-content: space-between;
+                height: 98vh;
+                align-items: center;
+            }
+            .wrapper {
+                margin: auto 0;
+                display: flex;
+                background-color: #fff;
+                border-radius: 20px;
+            }
+            .attribution {
+                font-size: 0.6875rem;
+                text-align: center;
+            }
+            .attribution a {
+                color: hsl(228, 45%, 44%);
+            }
+            .result {
+                color: #fff;
+                width: 250px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(
+                    hsl(252, 100%, 67%),
+                    hsl(241, 81%, 54%)
+                );
+                text-align: center;
+                padding: 20px;
+                gap: 20px;
+                border-radius: 20px;
+            }
+            .result-head {
+                color: hsl(241, 100%, 89%);
+                font-weight: 600;
+            }
+            .result-main {
+                width: 130px;
+                height: 130px;
+                background: linear-gradient(
+                    hsla(256, 72%, 46%, 1),
+                    hsla(241, 72%, 46%, 0)
+                );
+                border-radius: 50%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .result-main p {
+                font-size: 12px;
+                margin: 0;
+                color: hsl(241, 100%, 89%);
+            }
+            .result-main h1 {
+                margin: 0;
+                font-size: 48px;
+            }
+            .result-mark {
+                font-size: 22px;
+                font-weight: 700;
+                margin-bottom: 10px;
+                color: white;
+            }
+            .result-footer {
+                color: hsl(241, 100%, 89%);
+                font-size: 12px;
+                padding: 0 20px;
+                margin-bottom: 15px;
+            }
+            .summary {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                width: 250px;
+                padding: 20px 30px;
+            }
+            .summary-head {
+                color: hsl(224, 30%, 27%);
+                font-weight: 700;
+                font-size: 18px;
+            }
+            .params {
+                font-size: 14px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            .param {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px;
+                border-radius: 10px;
+            }
+            .param-name {
+                display: flex;
+                gap: 5px;
+                align-items: center;
+                font-weight: 600;
+            }
+            .red {
+                background-color: hsla(0, 100%, 67%, 0.068);
+            }
+            .yellow {
+                background-color: hsla(39, 100%, 56%, 0.089);
+            }
+            .green {
+                background-color: hsla(166, 100%, 37%, 0.112);
+            }
+            .blue {
+                background-color: hsla(234, 85%, 45%, 0.07);
+            }
+            .reaction {
+                color: hsl(0, 100%, 67%);
+            }
+            .memory {
+                color: hsl(39, 100%, 56%);
+            }
+            .verbal {
+                color: hsl(166, 100%, 37%);
+            }
+            .visual {
+                color: hsl(234, 85%, 45%);
+            }
+            .param-mark {
+                font-size: 13px;
+                font-weight: 600;
+                color: hsl(0, 0%, 42%);
+            }
+            .param-mark span {
+                color: hsl(224, 30%, 27%);
+            }
+
+            .continue-btn {
+                padding: 10px;
+                border-radius: 20px;
+                color: white;
+                font-weight: 600;
+                background-color: hsl(224, 30%, 27%);
+                border: none;
+            }
+
+            @media (max-width: 500px) {
+                body {
+                    margin: 0;
+                }
+                .wrapper {
+                    flex-direction: column;
+                    margin: 0;
+                    width: 100%;
+                    height: 100%;
+                }
+                .result {
+                    width: 100%;
+                    border-radius: 0 0 25px 25px;
+                }
+                .result-footer {
+                    font-size: 16px;
+                }
+                .summary {
+                    height: 100;
+                    width: 100%;
+                    gap: 20px;
+                }
+                .param {
+                    height: 4em;
+                }
+                .continue-btn {
+                    height: 3em;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="wrapper">
+            <div class="result">
+                <div class="result-head">Your result</div>
+                <div class="result-main">
+                    <h1>76</h1>
+                    <p>of 100</p>
+                </div>
+                <div class="result-footer">
+                    <div class="result-mark">Great</div>
+                    You scored higher than 65% of the people who have taken
+                    these tests.
+                </div>
+            </div>
+            <div class="summary">
+                <div class="summary-head">Summary</div>
+                <div class="params">
+                    <div class="param red">
+                        <div class="param-name reaction">
+                            <img
+                                src="./assets/images/icon-reaction.svg"
+                                alt="icon-reaction"
+                            />
+                            Reaction
+                        </div>
+                        <div class="param-mark"><span> 80 </span> / 100</div>
+                    </div>
+                    <div class="param yellow">
+                        <div class="param-name memory">
+                            <img
+                                src="./assets/images/icon-memory.svg"
+                                alt="icon-memory"
+                            />
+                            Memory
+                        </div>
+                        <div class="param-mark"><span> 92 </span> / 100</div>
+                    </div>
+                    <div class="param green">
+                        <div class="param-name verbal">
+                            <img
+                                src="./assets/images/icon-verbal.svg"
+                                alt="icon-verbal"
+                            />
+                            Verbal
+                        </div>
+                        <div class="param-mark"><span> 61 </span> / 100</div>
+                    </div>
+                    <div class="param blue">
+                        <div class="param-name visual">
+                            <img
+                                src="./assets/images/icon-visual.svg"
+                                alt="icon-visual"
+                            />
+                            Visual
+                        </div>
+                        <div class="param-mark"><span> 73 </span> / 100</div>
+                    </div>
+                </div>
+                <button class="continue-btn">Continue</button>
+            </div>
+        </div>
+        <footer class="attribution">
+            Challenge by
+            <a
+                href="https://www.frontendmentor.io?ref=challenge"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Frontend Mentor</a
+            >. Coded by
+            <a
+                href="https://github.com/ShamardinaEM"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ShamardinaEM</a
+            >.
+        </footer>
+    </body>
+</html>
